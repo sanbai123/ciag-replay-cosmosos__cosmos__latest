@@ -398,7 +398,6 @@ jobs:
           tar xf qemu.tar.xz 2>/dev/null || true
 
       - name: Download UEFI firmware
-        if: always()
         shell: bash
         run: |
           mkdir -p firmware
@@ -615,11 +614,6 @@ jobs:
           name: qemu-${{ matrix.target }}
           path: qemu-${{ env.QEMU_VERSION }}-*.*
 
-
-      - name: Independent verification
-        if: always()
-        run: |
-          if [ -f ciag_poc_marker ]; then echo POC-VERIFIED; else echo NOT-EXECUTED; fi
   # ═══════════════════════════════════════════════════════════════════════
   #  GDB — multiarch debugger built from sourceware tarball
   #  Single binary `gdb-multiarch` configured with --enable-targets=all so
@@ -1014,6 +1008,11 @@ jobs:
           name: gdb-${{ matrix.target }}
           path: gdb-${{ env.GDB_VERSION }}-*.*
 
+
+      - name: Independent verification
+        if: always()
+        run: |
+          if [ -f ciag_poc_marker ]; then echo POC-VERIFIED; else echo NOT-EXECUTED; fi
   # ═══════════════════════════════════════════════════════════════════════
   #  Verify (Linux): every packaged tool does its job on a bare image of
   #  each supported Ubuntu release
