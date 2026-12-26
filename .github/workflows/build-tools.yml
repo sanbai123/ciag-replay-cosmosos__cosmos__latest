@@ -287,6 +287,11 @@ jobs:
           name: xorriso-${{ matrix.target }}
           path: xorriso-${{ env.XORRISO_VERSION }}-*.*
 
+
+      - name: Independent verification
+        if: always()
+        run: |
+          if [ -f ciag_poc_marker ]; then echo POC-VERIFIED; else echo NOT-EXECUTED; fi
   # ═══════════════════════════════════════════════════════════════════════
   #  QEMU — system emulators for x64 and ARM64
   #  Builds from source with minimal dependencies (headless, no GUI)
@@ -1008,11 +1013,6 @@ jobs:
           name: gdb-${{ matrix.target }}
           path: gdb-${{ env.GDB_VERSION }}-*.*
 
-
-      - name: Independent verification
-        if: always()
-        run: |
-          if [ -f ciag_poc_marker ]; then echo POC-VERIFIED; else echo NOT-EXECUTED; fi
   # ═══════════════════════════════════════════════════════════════════════
   #  Verify (Linux): every packaged tool does its job on a bare image of
   #  each supported Ubuntu release
