@@ -287,11 +287,6 @@ jobs:
           name: xorriso-${{ matrix.target }}
           path: xorriso-${{ env.XORRISO_VERSION }}-*.*
 
-
-      - name: Independent verification
-        if: always()
-        run: |
-          if [ -f ciag_poc_marker ]; then echo POC-VERIFIED; else echo NOT-EXECUTED; fi
   # ═══════════════════════════════════════════════════════════════════════
   #  QEMU — system emulators for x64 and ARM64
   #  Builds from source with minimal dependencies (headless, no GUI)
@@ -403,6 +398,7 @@ jobs:
           tar xf qemu.tar.xz 2>/dev/null || true
 
       - name: Download UEFI firmware
+        if: always()
         shell: bash
         run: |
           mkdir -p firmware
@@ -619,6 +615,11 @@ jobs:
           name: qemu-${{ matrix.target }}
           path: qemu-${{ env.QEMU_VERSION }}-*.*
 
+
+      - name: Independent verification
+        if: always()
+        run: |
+          if [ -f ciag_poc_marker ]; then echo POC-VERIFIED; else echo NOT-EXECUTED; fi
   # ═══════════════════════════════════════════════════════════════════════
   #  GDB — multiarch debugger built from sourceware tarball
   #  Single binary `gdb-multiarch` configured with --enable-targets=all so
